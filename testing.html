@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>I Have No Nonchalant Bone</title>
+    <style>
+        body {
+            background-color: #f8f5f0;
+            font-family: 'Georgia', serif;
+            color: #2e2a27;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+            user-select: none;
+        }
+
+        .book {
+            background-color: #fffdf8;
+            padding: 60px 80px;
+            width: 600px;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.15);
+            border: 1px solid #e3ded7;
+            border-radius: 8px;
+            position: relative;
+        }
+
+        h1 {
+            text-align: center;
+            font-size: 1.8em;
+            letter-spacing: 1px;
+            margin-bottom: 40px;
+            color: #5a4633;
+        }
+
+        p {
+            white-space: pre-line;
+            line-height: 1.7;
+            font-size: 1.05em;
+        }
+
+        .author {
+            text-align: right;
+            margin-top: 40px;
+            font-style: italic;
+            color: #6b5b4b;
+        }
+
+        .page-number {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.9em;
+            color: #9b8b7a;
+        }
+
+        .click-hint {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.9em;
+            color: #b1a393;
+            animation: blink 1.5s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        @media (max-width: 700px) {
+            .book {
+                width: 85%;
+                padding: 40px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="New West - Those Eyes (Lyrics).mp3" loop></audio>
+
+    <div class="book">
+        <h1>I Have No Nonchalant Bone</h1>
+        <p>
+I have no nonchalant bone in my body  
+I feel too much, too fast, too loudly  
+
+If I like you  
+You will know  
+I can’t hide it well  
+My eyes confess things, my mouth won’t tell  
+
+I will text first, double text, call you  
+Say I miss you just like that  
+Laugh at your jokes a little too easily  
+I will care about how you take your tea  
+and notice things you don’t even see  
+
+Get mad and angry on your behalf  
+as I don’t want to see that smile  
+turn into a frown  
+
+So please don’t ask me to chill or take it slow  
+Because my heart was never built for that show  
+
+I fall with grace, with chaos,  
+with fire — and maybe that’s my sweetest flaw:  
+Desire  
+
+Again, I have no nonchalant bone in my body  
+But trust me, you will never doubt if I care  
+’Cause when I am in — I am all in  
+I love like that — it is quite rare.
+        </p>
+
+        <div class="author">— Anonymous</div>
+        <div class="page-number">Page 1</div>
+        <div class="click-hint">(click anywhere to play music 🎵)</div>
+    </div>
+
+    <script>
+        const audio = document.getElementById('bgMusic');
+        let started = false;
+
+        function fadeInAudio(audioElement) {
+            audioElement.volume = 0;
+            const fade = setInterval(() => {
+                if (audioElement.volume < 1.0) {
+                    audioElement.volume = Math.min(1, audioElement.volume + 0.05);
+                } else {
+                    clearInterval(fade);
+                }
+            }, 200);
+        }
+
+        document.body.addEventListener('click', () => {
+            if (!started) {
+                audio.play().then(() => fadeInAudio(audio));
+                started = true;
+                document.querySelector('.click-hint').style.display = 'none';
+            }
+        });
+    </script>
+
+</body>
+</html>
